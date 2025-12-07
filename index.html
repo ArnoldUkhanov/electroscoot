@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroScoot – Магазин электросамокатов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="backToTop">▲</button>
+<script src="catalog.js"></script>
+<script src="backtotop.js"></script>
+<script src="cart.js"></script>
+<script src="burger.js"></script>
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>ElectroScoot</h1>
+            <p>Интернет-магазин электросамокатов</p>
+        </div>
+
+        <button class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    🛒 Корзина (<span id="cart-count">0</span>)
+                </a></li>
+                <li><a href="order.html">Оформить заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Герой-блок -->
+    <section id="hero">
+        <div class="container">
+            <h2>Современные электросамокаты для города</h2>
+            <p>Быстрый, удобный и экологичный транспорт для ежедневных поездок.</p>
+            <a href="catalog.html" class="btn">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- О нас / преимущества -->
+    <section id="about">
+        <div class="container">
+            <h2>О магазине ElectroScoot</h2>
+
+            <div class="about-text">
+                <p class="first-line">
+                    ElectroScoot — это интернет-магазин, который помогает подобрать
+                    электросамокат под ваши задачи: от ежедневных поездок на работу
+                    до активных прогулок и дальних маршрутов.
+                </p>
+                <p>
+                    Мы работаем только с проверенными брендами и внимательно следим
+                    за качеством техники. Перед отправкой каждый самокат проходит
+                    дополнительную проверку, а покупатель получает подробную
+                    инструкцию по эксплуатации и рекомендации по обслуживанию.
+                </p>
+                <p>
+                    Наша цель — сделать передвижение по городу быстрым, удобным
+                    и безопасным, а выбор самоката — простым и понятным.
+                </p>
+            </div>
+
+            <div class="overflow-demo">
+                <h3 style="text-align:center; margin-bottom: 1.5rem;">Наши преимущества</h3>
+
+                <div class="advantages-grid">
+                    <!-- 1 блок -->
+                    <div class="overflow-box">
+                        <div class="overflow-content">
+                            <h4>Надёжная техника</h4>
+                            <ul>
+                                <li>Только оригинальная продукция</li>
+                                <li>Официальная гарантия до 2 лет</li>
+                                <li>Сервисный центр и обслуживание</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 2 блок -->
+                    <div class="overflow-box">
+                        <div class="overflow-content">
+                            <h4>Удобная покупка</h4>
+                            <ul>
+                                <li>Доставка по городу и области</li>
+                                <li>Рассрочка и удобные способы оплаты</li>
+                                <li>Подробная инструкция по эксплуатации</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3 блок (scroll) -->
+                    <div class="overflow-box">
+                        <div class="overflow-content">
+                            <h4>Кому подойдут электросамокаты</h4>
+                            <ol>
+                                <li>Студентам и школьникам (от 18 лет)</li>
+                                <li>Офисным сотрудникам для поездок на работу</li>
+                                <li>Курьерам и службам доставки</li>
+                                <li>Тем, кто устал стоять в пробках</li>
+                                <li>Тем, кто хочет заменить авто на экологичный транспорт</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные модели (тизер каталога) -->
+    <section id="models">
+        <div class="container">
+            <h2>Популярные модели</h2>
+            <div class="models-grid">
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Xiaomi Mi Electric Scooter</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5320264/img_id8137826079728322866.jpeg/orig"
+                             alt="Xiaomi Mi Electric Scooter">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дистанция:</strong> до 30 км</p>
+                        <p><strong>Скорость:</strong> до 25 км/ч</p>
+                        <p><strong>Вес:</strong> 12.5 кг</p>
+                        <p class="price">39 900 ₽</p>
+                        <a href="catalog.html" class="btn">Купить</a>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Ninebot MAX</h3>
+                    <div class="model-image">
+                        <img src="https://b2b.segway.com/wp-content/uploads/2025/01/new-s90l-scooter-e1737484433385.png"
+                             alt="Ninebot MAX">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дистанция:</strong> до 65 км</p>
+                        <p><strong>Скорость:</strong> до 30 км/ч</p>
+                        <p><strong>Вес:</strong> 23 кг</p>
+                        <p class="price">59 900 ₽</p>
+                        <a href="catalog.html" class="btn">Купить</a>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Dualtron Thunder</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=a182cdfbd9b23f8ae42d1a1a67692bd2_l-12518569-images-thumbs&n=13"
+                             alt="Dualtron Thunder">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дистанция:</strong> до 120 км</p>
+                        <p><strong>Скорость:</strong> до 80 км/ч</p>
+                        <p><strong>Вес:</strong> 45 кг</p>
+                        <p class="price">149 900 ₽</p>
+                        <a href="catalog.html" class="btn">Купить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как выбрать электросамокат -->
+    <section id="choose">
+        <div class="container">
+            <h2 style="text-align:center; margin-bottom: 2rem;">
+                Как выбрать подходящий электросамокат
+            </h2>
+
+            <div class="choose-scooter">
+                <div class="choose-card">
+                    <h4>1. Определите цель использования</h4>
+                    <ul>
+                        <li>Городские поездки</li>
+                        <li>Рабочие маршруты</li>
+                        <li>Дальние поездки</li>
+                        <li>Прогулки и отдых</li>
+                    </ul>
+                </div>
+
+                <div class="choose-card">
+                    <h4>2. Выберите запас хода</h4>
+                    <ul>
+                        <li>15–25 км — короткие поездки</li>
+                        <li>30–45 км — ежедневное использование</li>
+                        <li>50+ км — дальние маршруты</li>
+                    </ul>
+                </div>
+
+                <div class="choose-card">
+                    <h4>3. Оцените мощность и скорость</h4>
+                    <ul>
+                        <li>До 350 Вт — спокойная езда</li>
+                        <li>500–800 Вт — уверенная динамика</li>
+                        <li>1000+ Вт — высокая скорость и подъёмы</li>
+                    </ul>
+                </div>
+
+                <div class="choose-card">
+                    <h4>4. Дополнительные параметры</h4>
+                    <ul>
+                        <li>Вес и удобство переноски</li>
+                        <li>Диаметр колёс и амортизация</li>
+                        <li>Максимальная нагрузка</li>
+                        <li>Подсветка, дисплей, сигналы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ElectroScoot</h3>
+                <p>Интернет-магазин электросамокатов с 2020 года</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>+7 (123) 111-11-11</p>
+                <p>info@electroscoot.ru</p>
+            </div>
+            <div class="footer-section">
+                <h4>Часы работы</h4>
+                <p>Пн–Вс: 9:00–21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElectroScoot. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+<button id="backToTop">▲</button>
+
+</body>
+</html>

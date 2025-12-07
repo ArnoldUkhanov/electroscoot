@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина – ElectroScoot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="backToTop">▲</button>
+<script src="catalog.js"></script>
+<script src="backtotop.js"></script>
+<script src="cart.js"></script>
+<script src="burger.js"></script>
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>ElectroScoot</h1>
+            <p>Интернет-магазин электросамокатов</p>
+        </div>
+
+        <button class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    🛒 Корзина (<span id="cart-count">0</span>)
+                </a></li>
+                <li><a href="order.html">Оформить заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <div class="container">
+            <h2>Корзина</h2>
+
+            <div id="cart-empty">
+                Ваша корзина пуста. Перейдите в <a href="catalog.html">каталог</a>, чтобы добавить товары.
+            </div>
+
+            <div id="cart-items"></div>
+
+            <div id="cart-summary">
+                <p><strong>Итого:</strong> <span id="cart-total">0</span> ₽</p>
+                <a href="order.html" class="btn" id="goToOrder">Перейти к оформлению заказа</a>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ElectroScoot</h3>
+                <p>Интернет-магазин электросамокатов</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>+7 (123) 111-11-11</p>
+                <p>info@electroscoot.ru</p>
+            </div>
+            <div class="footer-section">
+                <h4>Часы работы</h4>
+                <p>Пн–Вс: 9:00–21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElectroScoot. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop">▲</button>
+
+</body>
+</html>

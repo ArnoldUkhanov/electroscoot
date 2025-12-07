@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа – ElectroScoot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Получаем корзину напрямую из localStorage
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    const box = document.getElementById("order-items");
+    const modelsTextarea = document.getElementById("models-from-cart");
+
+    if (!cart.length) {
+        box.innerHTML = "<p>Корзина пуста. Перейдите в каталог и выберите товары.</p>";
+        return;
+    }
+
+    let total = 0;
+    let lines = [];
+
+    box.innerHTML = "";
+
+    cart.forEach(item => {
+        const price = Number(item.price);
+        const count = Number(item.count);
+        const subtotal = price * count;
+
+        total += subtotal;
+        lines.push(`${item.name} — ${price} ₽ × ${count} = ${subtotal} ₽`);
+
+        box.innerHTML += `
+            <div class="order-item">
+                <strong>${item.name}</strong> — ${price} ₽ × ${count} = <b>${subtotal} ₽</b>
+            </div>
+        `;
+    });
+
+    box.innerHTML += `<br><h3>Итого: ${total} ₽</h3>`;
+
+    // подставляем в textarea
+    modelsTextarea.value = lines.join("\n") + "\nИтого: " + total + " ₽";
+
+    // выбираем первую модель в select, если есть совпадение
+    const firstName = cart[0].name;
+    const match = options.find(opt => opt.textContent.trim() === firstName);
+});
+</script>
+
+
+
+<body>
+<button id="backToTop">▲</button>
+<script src="catalog.js"></script>
+<script src="backtotop.js"></script>
+<script src="cart.js"></script>
+<script src="burger.js"></script>
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>ElectroScoot</h1>
+            <p>Интернет-магазин электросамокатов</p>
+        </div>
+
+        <button class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    🛒 Корзина (<span id="cart-count">0</span>)
+                </a></li>
+                <li><a href="order.html">Оформить заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="rent">
+        <div class="container">
+            <h2>Оформление заказа</h2>
+            <h3>Ваш заказ</h3>
+            <div id="order-items" class="order-items-box"></div>
+            <hr><br>
+            <div class="rent-forms">
+                <!-- Форма заказа -->
+                <form id="order-form" action="#" method="post">
+                    <h3>Данные покупателя</h3>
+
+                    <div class="form-group">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" id="name" name="name"
+                               placeholder="Введите ваше имя" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="example@mail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон:</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="+7 (999) 999-99-99"
+                               pattern="\+7\s?[\(]{0,1}9[0-9]{2}[\)]{0,1}\s?\d{3}[-]{0,1}\d{2}[-]{0,1}\d{2}"
+                               required>
+                    </div>
+
+                    <fieldset>
+                        <legend>Выбор самоката</legend>
+                        <div class="form-group">
+                        <label for="models-from-cart">Выбранные товары</label>
+                            <textarea
+                                id="models-from-cart"
+                                name="models_from_cart"
+                                rows="3"
+                                readonly
+                                placeholder="Вы ещё не выбрали товары в корзине"
+                            ></textarea>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Доставка</legend>
+
+                        <div class="form-group">
+                            <label for="city">Город:</label>
+                            <input type="text" id="city" name="city"
+                                   placeholder="Ваш город" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Адрес доставки:</label>
+                            <textarea id="address" name="address" rows="3"
+                                      placeholder="Улица, дом, квартира" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="delivery-date">Желаемая дата доставки:</label>
+                            <input type="date" id="delivery-date" name="delivery-date" required>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Дополнительно</legend>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="extras" value="helmet">
+                                Защитный шлем (+1 500 ₽)
+                            </label>
+                            <label>
+                                <input type="checkbox" name="extras" value="bag">
+                                Сумка-чехол (+2 000 ₽)
+                            </label>
+                            <label>
+                                <input type="checkbox" name="extras" value="insurance">
+                                Дополнительная гарантия 1 год (+5 000 ₽)
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="payment">Способ оплаты:</label>
+                        <select id="payment" name="payment" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <option value="card">Банковская карта</option>
+                            <option value="online">Онлайн-оплата</option>
+                            <option value="cash">Наличные курьеру</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Комментарий к заказу:</label>
+                        <textarea id="comments" name="comments" rows="4"
+                                  placeholder="Например: позвонить заранее, подъезд, домофон..."
+                                  minlength="5" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Оформить заказ">
+                        <button type="reset">Очистить форму</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ElectroScoot</h3>
+                <p>Интернет-магазин электросамокатов</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>+7 (123) 111-11-11</p>
+                <p>info@electroscoot.ru</p>
+            </div>
+            <div class="footer-section">
+                <h4>Часы работы</h4>
+                <p>Пн–Вс: 9:00–21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElectroScoot. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог – ElectroScoot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<button id="backToTop">▲</button>
+<script src="catalog.js"></script>
+<script src="backtotop.js"></script>
+<script src="cart.js"></script>
+<script src="burger.js"></script>
+<header>
+    <div class="container">
+        <div class="logo">
+            <h1>ElectroScoot</h1>
+            <p>Интернет-магазин электросамокатов</p>
+        </div>
+
+        <button class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    🛒 Корзина (<span id="cart-count">0</span>)
+                </a></li>
+                <li><a href="order.html">Оформить заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section>
+        <div class="container">
+            <h2>Каталог электросамокатов</h2>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Максимальная цена:</label>
+                    <select id="filter-price">
+                        <option value="all">Все</option>
+                        <option value="40000">До 40 000 ₽</option>
+                        <option value="60000">До 60 000 ₽</option>
+                        <option value="100000">До 100 000 ₽</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Макс. скорость:</label>
+                    <select id="filter-speed">
+                        <option value="all">Все</option>
+                        <option value="25">До 25 км/ч</option>
+                        <option value="40">До 40 км/ч</option>
+                        <option value="60">До 60 км/ч</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Дальность хода:</label>
+                    <select id="filter-range">
+                        <option value="all">Все</option>
+                        <option value="30">До 30 км</option>
+                        <option value="50">До 50 км</option>
+                        <option value="80">До 80 км</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Сортировка:</label>
+                    <select id="sort-by">
+                        <option value="none">Без сортировки</option>
+                        <option value="price-asc">Цена ↑</option>
+                        <option value="price-desc">Цена ↓</option>
+                        <option value="range-asc">Дальность ↑</option>
+                        <option value="range-desc">Дальность ↓</option>
+                        <option value="speed-asc">Скорость ↑</option>
+                        <option value="speed-desc">Скорость ↓</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="models-grid">
+
+                <!-- МОДЕЛЬ 1 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Xiaomi Mi Electric Scooter</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5320264/img_id8137826079728322866.jpeg/orig" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> до 30 км</p>
+                        <p><strong>Скорость:</strong> 25 км/ч</p>
+                        <p><strong>Мощность:</strong> 250 Вт</p>
+                        <p class="price">39900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Xiaomi Mi Electric Scooter" data-price="39900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛЬ 2 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Ninebot MAX</h3>
+                    <div class="model-image">
+                        <img src="https://b2b.segway.com/wp-content/uploads/2025/01/new-s90l-scooter-e1737484433385.png" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> до 65 км</p>
+                        <p><strong>Скорость:</strong> 30 км/ч</p>
+                        <p><strong>Мощность:</strong> 350 Вт</p>
+                        <p class="price">59900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Ninebot MAX" data-price="59900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛЬ 3 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Dualtron Thunder</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=a182cdfbd9b23f8ae42d1a1a67692bd2_l-12518569-images-thumbs&n=13" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 120 км</p>
+                        <p><strong>Скорость:</strong> 80 км/ч</p>
+                        <p><strong>Мощность:</strong> 5400 Вт</p>
+                        <p class="price">149900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Dualtron Thunder" data-price="149900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛЬ 4 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Kugoo S3</h3>
+                    <div class="model-image">
+                        <img src="https://img.joomcdn.net/bf93e1d8b760e32ce82a4ac1075ea2d33a3bef0c_original.jpeg" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 25 км</p>
+                        <p><strong>Скорость:</strong> 25 км/ч</p>
+                        <p class="price">27900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Kugoo S3" data-price="27900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛЬ 5 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Joyor Y5S</h3>
+                    <div class="model-image">
+                        <img src="https://www.tallerbateryalicante.com/recurso/pagina/imagen/Patinete%20Electrico%20Joyor/patinete_electrico_joyor_electric_scooter_y5s_3_12.jpg" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 50 км</p>
+                        <p><strong>Скорость:</strong> 35 км/ч</p>
+                        <p class="price">64900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Joyor Y5S" data-price="64900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛЬ 6 -->
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Yokamura Raptor</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5238231/img_id3081370152849494855.jpeg/orig" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 70 км</p>
+                        <p><strong>Скорость:</strong> 60 км/ч</p>
+                        <p class="price">109900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Yokamura Raptor" data-price="109900">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- МОДЕЛИ 7–12 (уже были, полностью рабочие кнопки) -->
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Kugoo G2 Pro</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/6212300/img_id5737165753052235008.jpeg/orig" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 55 км</p>
+                        <p><strong>Скорость:</strong> 50 км/ч</p>
+                        <p class="price">84900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Kugoo G2 Pro" data-price="84900">В корзину</button>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Xiaomi Mi Pro 2</h3>
+                    <div class="model-image">
+                        <img src="https://nextek.ru/image/cache/catalog/samokat/xiaomi/xiaomi-amg/2-1100x824h.jpg" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 45 км</p>
+                        <p><strong>Скорость:</strong> 25 км/ч</p>
+                        <p class="price">49900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Xiaomi Mi Pro 2" data-price="49900">В корзину</button>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Kaabo Wolf Warrior</h3>
+                    <div class="model-image">
+                        <img src="https://escooterclinic.co.uk/hpeciai/86a516a1e25b8d1c3f4d55887c1ed1ed/eng_pl_Kaabo-Wolf-Warrior-GT-Pro-Electric-Scooter-5400W-Power-35Ah-Battery-50mph-Speed-63mi-Range-6849_1.webp" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 150 км</p>
+                        <p><strong>Скорость:</strong> 85 км/ч</p>
+                        <p class="price">199900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Kaabo Wolf Warrior" data-price="199900">В корзину</button>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Inokim Light 2</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=81df6fdd609c103973828557097e3ed3_l-5220694-images-thumbs&n=13" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 35 км</p>
+                        <p><strong>Скорость:</strong> 25 км/ч</p>
+                        <p class="price">69900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Inokim Light 2" data-price="69900">В корзину</button>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Halberd M2</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5538428/img_id55148793944517201.jpeg/orig" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 40 км</p>
+                        <p><strong>Скорость:</strong> 30 км/ч</p>
+                        <p class="price">52900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Halberd M2" data-price="52900">В корзину</button>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3 class="pseudo-demo">Kugoo Kirin M4</h3>
+                    <div class="model-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/17405852/2a00000199147341851b08d96d2f801c618c/orig" alt="">
+                    </div>
+                    <div class="model-specs">
+                        <p><strong>Дальность:</strong> 45 км</p>
+                        <p><strong>Скорость:</strong> 43 км/ч</p>
+                        <p class="price">57900 ₽</p>
+                        <button class="btn add-to-cart" data-name="Kugoo Kirin M4" data-price="57900">В корзину</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p>Для оформления заказа выберите модель и перейдите на страницу <a href="order.html">«Оформить заказ»</a>.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ElectroScoot</h3>
+                <p>Интернет-магазин электросамокатов</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>+7 (123) 111-11-11</p>
+                <p>info@electroscoot.ru</p>
+            </div>
+            <div class="footer-section">
+                <h4>Часы работы</h4>
+                <p>Пн–Вс: 9:00–21:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElectroScoot. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop">▲</button>
+
+</body>
+</html>
